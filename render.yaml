@@ -1,0 +1,26 @@
+# Render (bepul tarif): sayt va API bitta Node xizmatida. Baza: Neon PostgreSQL (bepul).
+# Bepul tarif 15 daqiqa so'rov bo'lmasa uxlaydi; server buning oldini olish uchun o'zini har 10 daqiqada chaqiradi.
+# Birinchi ishga tushishda bo'sh bazaga db/schema.sql va db/seed.sql yoziladi, keyin migratsiyalar.
+services:
+  - type: web
+    name: korxona
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      # Quyidagilar Render panelida qo'lda kiritiladi (repozitoriyga yozilmaydi)
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_LOGIN
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
