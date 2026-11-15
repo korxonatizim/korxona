@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Fastify from 'fastify';
 import { openDb } from './db.js';
+import { seedDemo } from './demo.js';
 import { botUsername, createVerification, markVerified, startBot, stopBot } from './bot.js';
 import { Bad, hashPassword, hashToken, maskPhone, normalizePhone, sameSecret, validBarcode, verifyPassword } from './util.js';
 
@@ -19,6 +20,10 @@ const VEHICLE_IN = { 'Yengil mashina': 'yengil_mashina', 'Yuk mashina': 'yuk_mas
 const ms = (d) => (d ? +d : undefined);
 
 const db = await openDb();
+if (process.env.DEMO_SEED === '1') {
+  const n = await seedDemo(db);
+  if (n) console.log(`Namunaviy mahsulotlar qo'shildi: ${n} ta`);
+}
 const app = Fastify({ logger: { level: 'warn' }, bodyLimit: 2 * 1024 * 1024 });
 
 /* ---------- Xavfsizlik: sessiya va urinishlar cheklovi ---------- */

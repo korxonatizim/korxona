@@ -15,6 +15,9 @@ services:
         value: "22"
       - key: HOST
         value: 0.0.0.0
+      # Namunaviy mahsulotlar: bazada yo'qlari server ishga tushganda qo'shiladi (server/demo.js)
+      - key: DEMO_SEED
+        value: "1"
       # Quyidagilar Render panelida qo'lda kiritiladi (repozitoriyga yozilmaydi)
       - key: DATABASE_URL
         sync: false
