@@ -2,7 +2,7 @@
 :root{color-scheme:light}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --p-50:#15233F;--p-100:#1E3A6E;--p-t:#93C5FD;
+  --p-50:#3f1515;--p-100:#1E3A6E;--p-t:#93C5FD;
   --ink:#E8EDF5;--ink2:#C3CDDB;--mute:#94A3B8;--line:#27344A;--line2:#3B4A63;--bg:#0B1220;--card:#131C2E;
   --ok-bg:#123524;--ok-t:#86EFAC;--warn-bg:#3B2A0B;--warn-t:#FCD34D;--err-bg:#3F1619;--err-t:#FCA5A5;
   --sh1:0 1px 2px rgba(0,0,0,.4);--sh2:0 4px 12px rgba(0,0,0,.45);--sh3:0 16px 40px rgba(0,0,0,.6);
