@@ -1,4 +1,4 @@
-// Korxona serveri: API, sayt va Telegram bot
+﻿// Korxona serveri: API, sayt va Telegram bot
 import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -476,7 +476,7 @@ app.get('/', async (req, reply) => {
 
 // Admin raqami band bo'lishi uchun darhol yoziladi: bu raqam bilan mijoz ro'yxatdan o'ta olmaydi
 if (adminPhone()) await ensureAdmin();
-await startBot(db, app.log);
+// await startBot(db, app.log);
 const port = Number(process.env.PORT) || 4000;
 await app.listen({ port, host: process.env.HOST || '127.0.0.1' });
 console.log(`Korxona ishga tushdi: http://localhost:${port}`);

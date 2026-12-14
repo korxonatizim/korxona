@@ -1,0 +1,42 @@
+
+=============== UMUMIY TEST NATIJALARI ===============
+
+LOAD (qisqa)
+  Jami so'rovlar:   510 ta
+  Xatolar ulushi:   0.00 %
+  O'rtacha javob:   1.47 ms
+  95% so'rov:       3.76 ms gacha
+  Eng sekin javob:  27.21 ms
+  Natija:           O'TDI
+
+STRESS (qisqa)
+  Jami so'rovlar:   3870 ta
+  Xatolar ulushi:   0.00 %
+  O'rtacha javob:   2.35 ms
+  95% so'rov:       9.08 ms gacha
+  Eng sekin javob:  31.29 ms
+  Natija:           O'TDI
+
+SPIKE (qisqa)
+  Jami so'rovlar:   4626 ta
+  Xatolar ulushi:   0.00 %
+  O'rtacha javob:   2.53 ms
+  95% so'rov:       9.01 ms gacha
+  Eng sekin javob:  32.59 ms
+  Natija:           O'TDI
+
+SOAK (namoyish, 20 soniya)
+  Jami so'rovlar:   2016 ta
+  Xatolar ulushi:   0.00 %
+  O'rtacha javob:   1.77 ms
+  95% so'rov:       4.90 ms gacha
+  Eng sekin javob:  49.53 ms
+  Natija:           O'TDI
+
+------------------------------------------------------
+Jami so'rovlar:      11022 ta
+Umumiy xatolar:      0.00 %
+Olingan ma'lumot:    4734.8 MB
+Umumiy vaqt:         68 soniya
+XULOSA: Barcha testlar MUVAFFAQIYATLI o'tdi
+======================================================
