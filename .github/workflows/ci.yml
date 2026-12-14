@@ -1,0 +1,51 @@
+name: CI-CD
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: Testlar (CI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Kodni yuklab olish
+        uses: actions/checkout@v4
+
+      - name: Node.js o'rnatish
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Paketlarni o'rnatish
+        run: npm ci
+
+      - name: Unit va Integration testlar
+        run: npx vitest run test/unit.test.js test/api.test.js --no-file-parallelism
+
+      - name: Brauzerni o'rnatish
+        run: npx playwright install --with-deps chromium
+
+      - name: Saytni yig'ish va System testlar
+        run: npm test
+
+  deploy:
+    name: Joylash (CD)
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Render'ga joylashni boshlash
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "RENDER_DEPLOY_HOOK siri qo'shilmagan"
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK" > /dev/null
+          echo "Joylash boshlandi"
