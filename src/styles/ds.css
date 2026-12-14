@@ -1,6 +1,6 @@
 /* Korxona — dizayn tizimi. Shrift: Inter. 8px grid. Asosiy rang #2563EB */
 :root{
-  --p:#3e5618;--p-d:#1D4ED8;--p-50:#EFF6FF;--p-100:#DBEAFE;--p-t:#1D4ED8;
+  --p:#2563EB;--p-d:#1D4ED8;--p-50:#EFF6FF;--p-100:#DBEAFE;--p-t:#1D4ED8;
   --ink:#0F172A;--ink2:#334155;--mute:#586579;--line:#E2E8F0;--line2:#CBD5E1;--bg:#F8FAFC;--card:#FFFFFF;
   --ok:#16A34A;--ok-d:#15803D;--ok-bg:#DCFCE7;--ok-t:#166534;
   --warn:#F59E0B;--warn-bg:#FEF3C7;--warn-t:#92400E;
